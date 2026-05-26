@@ -1,0 +1,14 @@
+services:
+  device-ingestion-api:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      DEVICE_QUEUE_MAX_SIZE: "10000"
+      DEVICE_WORKER_BATCH_SIZE: "250"
+      DEVICE_WORKER_FLUSH_INTERVAL_MS: "50"
+      DEVICE_EVENT_LOOP_LAG_INTERVAL_MS: "250"
+    deploy:
+      resources:
+        limits:
+          memory: 512M
